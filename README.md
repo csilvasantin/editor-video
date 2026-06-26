@@ -34,17 +34,41 @@ Los archivos generados están en `/dist`.
 
 ## Publicación en GitHub Pages
 
-Este proyecto está configurado para desplegarse en:
+La app está desplegada en:
 
-`https://csilvasantin.github.io/editor-video/`
+**https://csilvasantin.github.io/editor-video/**
 
-El `vite.config.ts` tiene `base: '/editor-video/'`.
+### Cómo desplegar / actualizar (método fácil)
 
-### Cómo actualizar
+1. Clona el repositorio (o trabaja en él)
+2. Instala dependencias:
+   ```bash
+   npm install
+   ```
+3. Para desplegar:
+   ```bash
+   npm run deploy
+   ```
+   Esto construye y publica automáticamente la rama `gh-pages`.
 
-1. Haz cambios
-2. `npm run build`
-3. Sube la carpeta `dist` (o usa GitHub Actions)
+### Configurar GitHub Pages por primera vez
+
+Ve al repositorio en GitHub:
+
+1. **Settings** → **Pages**
+2. En "Build and deployment":
+   - **Source**: Deploy from a branch
+   - **Branch**: `gh-pages`
+   - **Folder**: `/ (root)`
+3. Guarda los cambios.
+
+La URL será: `https://csilvasantin.github.io/editor-video/`
+
+> Nota: El `vite.config.ts` ya tiene configurado `base: '/editor-video/'` para que los assets carguen correctamente.
+
+### Método alternativo con GitHub Actions
+
+Si prefieres, puedes crear un workflow que haga el build y deploy automáticamente en cada push. El archivo de ejemplo está en `.github/workflows/deploy.yml` (puede requerir permisos adicionales).
 
 ## Notas técnicas
 
